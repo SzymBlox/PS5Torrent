@@ -92,21 +92,34 @@ std::string hex_hash(lt::sha1_hash const& hash)
 lt::settings_pack make_settings()
 {
     lt::settings_pack settings;
-    settings.set_str(lt::settings_pack::user_agent, "PS5Torrent/2.0.4 libtorrent/" LIBTORRENT_VERSION);
-    settings.set_str(lt::settings_pack::listen_interfaces, "0.0.0.0:0");
+    settings.set_str(lt::settings_pack::user_agent, "qBittorrent/5.0.3");
+    settings.set_str(lt::settings_pack::listen_interfaces, "0.0.0.0:6881");
+    settings.set_str(lt::settings_pack::dht_bootstrap_nodes,
+        "dht.libtorrent.org:25401,router.bittorrent.com:6881,router.utorrent.com:6881,dht.transmissionbt.com:6881");
     settings.set_bool(lt::settings_pack::enable_dht, true);
     settings.set_bool(lt::settings_pack::enable_lsd, true);
     settings.set_bool(lt::settings_pack::enable_outgoing_utp, true);
     settings.set_bool(lt::settings_pack::enable_incoming_utp, true);
-    settings.set_bool(lt::settings_pack::enable_upnp, false);
-    settings.set_bool(lt::settings_pack::enable_natpmp, false);
+    settings.set_bool(lt::settings_pack::enable_upnp, true);
+    settings.set_bool(lt::settings_pack::enable_natpmp, true);
     settings.set_bool(lt::settings_pack::announce_to_all_tiers, true);
     settings.set_bool(lt::settings_pack::announce_to_all_trackers, true);
+    settings.set_bool(lt::settings_pack::allow_multiple_connections_per_ip, true);
+    settings.set_int(lt::settings_pack::mixed_mode_algorithm, lt::settings_pack::prefer_tcp);
     settings.set_int(lt::settings_pack::active_downloads, MAX_TORRENTS);
-    settings.set_int(lt::settings_pack::connections_limit, 220);
+    settings.set_int(lt::settings_pack::connections_limit, 500);
+    settings.set_int(lt::settings_pack::connection_speed, 100);
     settings.set_int(lt::settings_pack::unchoke_slots_limit, 32);
     settings.set_int(lt::settings_pack::request_queue_time, 3);
-    settings.set_int(lt::settings_pack::max_peerlist_size, 2500);
+    settings.set_int(lt::settings_pack::max_out_request_queue, 2000);
+    settings.set_int(lt::settings_pack::max_allowed_in_request_queue, 2000);
+    settings.set_int(lt::settings_pack::max_peerlist_size, 4000);
+    settings.set_int(lt::settings_pack::aio_threads, 8);
+    settings.set_int(lt::settings_pack::max_queued_disk_bytes, 64 * 1024 * 1024);
+    settings.set_int(lt::settings_pack::recv_socket_buffer_size, 2 * 1024 * 1024);
+    settings.set_int(lt::settings_pack::send_socket_buffer_size, 2 * 1024 * 1024);
+    settings.set_int(lt::settings_pack::send_buffer_watermark, 4 * 1024 * 1024);
+    settings.set_int(lt::settings_pack::send_buffer_low_watermark, 1 * 1024 * 1024);
     settings.set_int(lt::settings_pack::alert_mask,
         lt::alert_category::error |
         lt::alert_category::storage |
