@@ -9,6 +9,7 @@
 #include <libtorrent/load_torrent.hpp>
 #include <libtorrent/magnet_uri.hpp>
 #include <libtorrent/session.hpp>
+#include <libtorrent/posix_disk_io.hpp>
 #include <libtorrent/session_params.hpp>
 #include <libtorrent/settings_pack.hpp>
 #include <libtorrent/torrent_handle.hpp>
@@ -121,6 +122,7 @@ bool ensure_session()
     if (g_session) return true;
     try {
         lt::session_params params(make_settings());
+        params.disk_io_constructor = lt::posix_disk_io_constructor;
         g_session = std::make_unique<lt::session>(std::move(params));
         g_session->add_extension(&lt::create_ut_metadata_plugin);
         g_session->add_extension(&lt::create_ut_pex_plugin);
